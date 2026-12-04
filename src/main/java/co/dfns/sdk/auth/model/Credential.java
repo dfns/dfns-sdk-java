@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record Credential(
-    @JsonProperty("kind") String kind,
+    @JsonProperty("kind") CredentialKind kind,
     @JsonProperty("credentialId") String credentialId,
     @JsonProperty("credentialUuid") String credentialUuid,
     @JsonProperty("dateCreated") String dateCreated,

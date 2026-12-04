@@ -6,8 +6,9 @@ import com.fasterxml.jackson.annotation.JsonValue;
 public enum CredentialKind {
     Fido2("Fido2"),
     Key("Key"),
-    RecoveryKey("RecoveryKey"),
     PasswordProtectedKey("PasswordProtectedKey"),
+    RecoveryKey("RecoveryKey"),
+    SessionKey("SessionKey"),
     UNKNOWN(null);
 
 

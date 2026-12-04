@@ -59,6 +59,16 @@ public class DelegatedWebhooksAsyncClient {
             .thenCompose(userAction -> httpClient.executeWithUserActionAsync("DELETE", "/webhooks/" + webhookId, java.util.Map.of(), null, DeleteWebhookResponse.class, userAction));
     }
 
+    /** Get Webhook Event */
+    public CompletableFuture<WebhookEvent> getWebhookEvent(String webhookId, String webhookEventId) {
+        return httpClient.getAsync("/webhooks/" + webhookId + "/events/" + webhookEventId, java.util.Map.of(), WebhookEvent.class);
+    }
+
+    /** List Webhook Events */
+    public CompletableFuture<PaginatedList<WebhookEvent>> listWebhookEvents(String webhookId, ListWebhookEventsQuery query) {
+        return httpClient.getAsync("/webhooks/" + webhookId + "/events", query.toMap(), new com.fasterxml.jackson.core.type.TypeReference<PaginatedList<WebhookEvent>>() {});
+    }
+
     /** Delegated signing step 1 for Ping Webhook: returns the challenge to sign out-of-band. */
     public CompletableFuture<UserActionChallenge> pingWebhookInit(String webhookId) {
         return httpClient.createUserActionChallengeAsync("POST", "/webhooks/" + webhookId + "/ping", null);
@@ -68,15 +78,5 @@ public class DelegatedWebhooksAsyncClient {
     public CompletableFuture<PingWebhookResponse> pingWebhookComplete(String webhookId, String challengeIdentifier, CredentialAssertion assertion) {
         return httpClient.completeUserActionSigningAsync(challengeIdentifier, assertion)
             .thenCompose(userAction -> httpClient.executeWithUserActionAsync("POST", "/webhooks/" + webhookId + "/ping", java.util.Map.of(), null, PingWebhookResponse.class, userAction));
-    }
-
-    /** Get Webhook Event */
-    public CompletableFuture<WebhookEvent> getWebhookEvent(String webhookId, String webhookEventId) {
-        return httpClient.getAsync("/webhooks/" + webhookId + "/events/" + webhookEventId, java.util.Map.of(), WebhookEvent.class);
-    }
-
-    /** List Webhook Events */
-    public CompletableFuture<PaginatedList<WebhookEvent>> listWebhookEvents(String webhookId, ListWebhookEventsQuery query) {
-        return httpClient.getAsync("/webhooks/" + webhookId + "/events", query.toMap(), new com.fasterxml.jackson.core.type.TypeReference<PaginatedList<WebhookEvent>>() {});
     }
 }

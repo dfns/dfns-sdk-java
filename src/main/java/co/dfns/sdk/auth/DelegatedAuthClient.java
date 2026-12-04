@@ -35,18 +35,6 @@ public class DelegatedAuthClient {
         return httpClient.get("/auth/action/logs/" + id, java.util.Map.of(), AuditLog.class);
     }
 
-    /** List Applications */
-    @Deprecated
-    public ListApplicationsResponse listApplications() {
-        return httpClient.get("/auth/apps", java.util.Map.of(), ListApplicationsResponse.class);
-    }
-
-    /** Get Application */
-    @Deprecated
-    public GetApplicationResponse getApplication(String appId) {
-        return httpClient.get("/auth/apps/" + appId, java.util.Map.of(), GetApplicationResponse.class);
-    }
-
     /** List Credentials */
     public ListCredentialsResponse listCredentials() {
         return httpClient.get("/auth/credentials", java.util.Map.of(), ListCredentialsResponse.class);

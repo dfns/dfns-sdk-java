@@ -36,18 +36,6 @@ public class DelegatedAuthAsyncClient {
         return httpClient.getAsync("/auth/action/logs/" + id, java.util.Map.of(), AuditLog.class);
     }
 
-    /** List Applications */
-    @Deprecated
-    public CompletableFuture<ListApplicationsResponse> listApplications() {
-        return httpClient.getAsync("/auth/apps", java.util.Map.of(), ListApplicationsResponse.class);
-    }
-
-    /** Get Application */
-    @Deprecated
-    public CompletableFuture<GetApplicationResponse> getApplication(String appId) {
-        return httpClient.getAsync("/auth/apps/" + appId, java.util.Map.of(), GetApplicationResponse.class);
-    }
-
     /** List Credentials */
     public CompletableFuture<ListCredentialsResponse> listCredentials() {
         return httpClient.getAsync("/auth/credentials", java.util.Map.of(), ListCredentialsResponse.class);
