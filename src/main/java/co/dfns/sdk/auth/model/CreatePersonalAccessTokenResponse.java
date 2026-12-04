@@ -13,7 +13,6 @@ public record CreatePersonalAccessTokenResponse(
     @JsonProperty("isActive") Boolean isActive,
     @JsonProperty("kind") String kind,
     @JsonProperty("linkedUserId") String linkedUserId,
-    @JsonProperty("linkedAppId") String linkedAppId,
     @JsonProperty("name") String name,
     @JsonProperty("orgId") String orgId,
     @JsonProperty("publicKey") String publicKey,

@@ -2,9 +2,9 @@ package co.dfns.sdk.wallets;
 
 import co.dfns.sdk.internal.DfnsHttpClient;
 import co.dfns.sdk.wallets.model.*;
+import java.util.Map;
 import java.util.List;
 import co.dfns.sdk.PaginatedList;
-import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import co.dfns.sdk.auth.UserActionChallenge;
 import co.dfns.sdk.auth.CredentialAssertion;
@@ -47,6 +47,11 @@ public class DelegatedWalletsAsyncClient {
     public CompletableFuture<TransactionRequest> activateWalletComplete(String walletId, Object body, String challengeIdentifier, CredentialAssertion assertion) {
         return httpClient.completeUserActionSigningAsync(challengeIdentifier, assertion)
             .thenCompose(userAction -> httpClient.executeWithUserActionAsync("POST", "/wallets/" + walletId + "/activate", java.util.Map.of(), body, TransactionRequest.class, userAction));
+    }
+
+    /** Batch Get Wallet Assets */
+    public CompletableFuture<BatchGetWalletAssetsResponse> batchGetWalletAssets(BatchGetWalletAssetsRequest body) {
+        return httpClient.postAsync("/wallets/assets/batch-get", java.util.Map.of(), body, BatchGetWalletAssetsResponse.class, false);
     }
 
     /** List Bulk Wallet Jobs */

@@ -38,11 +38,6 @@ public class WebhooksClient {
         return httpClient.delete("/webhooks/" + webhookId, java.util.Map.of(), null, DeleteWebhookResponse.class, true);
     }
 
-    /** Ping Webhook */
-    public PingWebhookResponse pingWebhook(String webhookId) {
-        return httpClient.post("/webhooks/" + webhookId + "/ping", java.util.Map.of(), null, PingWebhookResponse.class, true);
-    }
-
     /** Get Webhook Event */
     public WebhookEvent getWebhookEvent(String webhookId, String webhookEventId) {
         return httpClient.get("/webhooks/" + webhookId + "/events/" + webhookEventId, java.util.Map.of(), WebhookEvent.class);
@@ -51,5 +46,10 @@ public class WebhooksClient {
     /** List Webhook Events */
     public PaginatedList<WebhookEvent> listWebhookEvents(String webhookId, ListWebhookEventsQuery query) {
         return httpClient.get("/webhooks/" + webhookId + "/events", query.toMap(), new com.fasterxml.jackson.core.type.TypeReference<PaginatedList<WebhookEvent>>() {});
+    }
+
+    /** Ping Webhook */
+    public PingWebhookResponse pingWebhook(String webhookId) {
+        return httpClient.post("/webhooks/" + webhookId + "/ping", java.util.Map.of(), null, PingWebhookResponse.class, true);
     }
 }

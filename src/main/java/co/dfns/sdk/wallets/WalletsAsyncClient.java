@@ -2,9 +2,9 @@ package co.dfns.sdk.wallets;
 
 import co.dfns.sdk.internal.DfnsHttpClient;
 import co.dfns.sdk.wallets.model.*;
+import java.util.Map;
 import java.util.List;
 import co.dfns.sdk.PaginatedList;
-import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 public class WalletsAsyncClient {
@@ -27,6 +27,11 @@ public class WalletsAsyncClient {
     /** Activate Wallet */
     public CompletableFuture<TransactionRequest> activateWallet(String walletId, Object body) {
         return httpClient.postAsync("/wallets/" + walletId + "/activate", java.util.Map.of(), body, TransactionRequest.class, true);
+    }
+
+    /** Batch Get Wallet Assets */
+    public CompletableFuture<BatchGetWalletAssetsResponse> batchGetWalletAssets(BatchGetWalletAssetsRequest body) {
+        return httpClient.postAsync("/wallets/assets/batch-get", java.util.Map.of(), body, BatchGetWalletAssetsResponse.class, false);
     }
 
     /** List Bulk Wallet Jobs */

@@ -15,7 +15,6 @@ public record PersonalAccessToken(
     @JsonProperty("isActive") Boolean isActive,
     @JsonProperty("kind") String kind,
     @JsonProperty("linkedUserId") String linkedUserId,
-    @JsonProperty("linkedAppId") String linkedAppId,
     @JsonProperty("name") String name,
     @JsonProperty("orgId") String orgId,
     @JsonProperty("permissionAssignments") List<Map<String, Object>> permissionAssignments,

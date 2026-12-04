@@ -39,11 +39,6 @@ public class WebhooksAsyncClient {
         return httpClient.deleteAsync("/webhooks/" + webhookId, java.util.Map.of(), null, DeleteWebhookResponse.class, true);
     }
 
-    /** Ping Webhook */
-    public CompletableFuture<PingWebhookResponse> pingWebhook(String webhookId) {
-        return httpClient.postAsync("/webhooks/" + webhookId + "/ping", java.util.Map.of(), null, PingWebhookResponse.class, true);
-    }
-
     /** Get Webhook Event */
     public CompletableFuture<WebhookEvent> getWebhookEvent(String webhookId, String webhookEventId) {
         return httpClient.getAsync("/webhooks/" + webhookId + "/events/" + webhookEventId, java.util.Map.of(), WebhookEvent.class);
@@ -52,5 +47,10 @@ public class WebhooksAsyncClient {
     /** List Webhook Events */
     public CompletableFuture<PaginatedList<WebhookEvent>> listWebhookEvents(String webhookId, ListWebhookEventsQuery query) {
         return httpClient.getAsync("/webhooks/" + webhookId + "/events", query.toMap(), new com.fasterxml.jackson.core.type.TypeReference<PaginatedList<WebhookEvent>>() {});
+    }
+
+    /** Ping Webhook */
+    public CompletableFuture<PingWebhookResponse> pingWebhook(String webhookId) {
+        return httpClient.postAsync("/webhooks/" + webhookId + "/ping", java.util.Map.of(), null, PingWebhookResponse.class, true);
     }
 }
