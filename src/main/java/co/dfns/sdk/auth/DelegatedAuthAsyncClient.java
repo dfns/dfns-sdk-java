@@ -112,6 +112,11 @@ public class DelegatedAuthAsyncClient {
         return httpClient.postAsync("/auth/credentials/code/verify", java.util.Map.of(), body, Credential.class, false);
     }
 
+    /** Release Password Protected Key */
+    public CompletableFuture<ReleasePasswordProtectedKeyResponse> releasePasswordProtectedKey(ReleasePasswordProtectedKeyRequest body) {
+        return httpClient.postAsync("/auth/credentials/ppk/release", java.util.Map.of(), body, ReleasePasswordProtectedKeyResponse.class, false);
+    }
+
     /** Create Login Challenge */
     public CompletableFuture<CreateLoginChallengeResponse> createLoginChallenge(CreateLoginChallengeRequest body) {
         return httpClient.postAsync("/auth/login/init", java.util.Map.of(), body, CreateLoginChallengeResponse.class, false);
@@ -201,6 +206,11 @@ public class DelegatedAuthAsyncClient {
     @Deprecated
     public CompletableFuture<SsoLoginInitResponse> initiateSsoLogin(SsoLoginInitRequest body) {
         return ssoLoginInit(body);
+    }
+
+    /** Create Secrets Import Session */
+    public CompletableFuture<CreateSecretsImportSessionResponse> createSecretsImportSession() {
+        return httpClient.postAsync("/auth/secrets/import-sessions", java.util.Map.of(), null, CreateSecretsImportSessionResponse.class, false);
     }
 
     /** Exchange Access Token */

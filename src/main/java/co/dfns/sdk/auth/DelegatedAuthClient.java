@@ -111,6 +111,11 @@ public class DelegatedAuthClient {
         return httpClient.post("/auth/credentials/code/verify", java.util.Map.of(), body, Credential.class, false);
     }
 
+    /** Release Password Protected Key */
+    public ReleasePasswordProtectedKeyResponse releasePasswordProtectedKey(ReleasePasswordProtectedKeyRequest body) {
+        return httpClient.post("/auth/credentials/ppk/release", java.util.Map.of(), body, ReleasePasswordProtectedKeyResponse.class, false);
+    }
+
     /** Create Login Challenge */
     public CreateLoginChallengeResponse createLoginChallenge(CreateLoginChallengeRequest body) {
         return httpClient.post("/auth/login/init", java.util.Map.of(), body, CreateLoginChallengeResponse.class, false);
@@ -200,6 +205,11 @@ public class DelegatedAuthClient {
     @Deprecated
     public SsoLoginInitResponse initiateSsoLogin(SsoLoginInitRequest body) {
         return ssoLoginInit(body);
+    }
+
+    /** Create Secrets Import Session */
+    public CreateSecretsImportSessionResponse createSecretsImportSession() {
+        return httpClient.post("/auth/secrets/import-sessions", java.util.Map.of(), null, CreateSecretsImportSessionResponse.class, false);
     }
 
     /** Exchange Access Token */
