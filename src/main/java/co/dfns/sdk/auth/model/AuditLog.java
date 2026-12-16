@@ -8,6 +8,7 @@ import java.util.Map;
 public record AuditLog(
     @JsonProperty("id") Object id,
     @JsonProperty("action") String action,
+    @JsonProperty("payloadRedacted") Boolean payloadRedacted,
     @JsonProperty("actionToken") String actionToken,
     @JsonProperty("userId") Object userId,
     @JsonProperty("username") Object username,

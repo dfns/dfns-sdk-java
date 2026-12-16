@@ -20,6 +20,12 @@ public class DelegatedNetworksClient {
         return httpClient.get("/networks/fees", query.toMap(), Object.class);
     }
 
+    /** @deprecated Use {@link #estimateFees} instead. */
+    @Deprecated
+    public Object getFees(EstimateFeesQuery query) {
+        return estimateFees(query);
+    }
+
     /** Call Function */
     @SuppressWarnings("unchecked")
     public Map<String, Object> callFunction(String network, CallFunctionRequest body) {

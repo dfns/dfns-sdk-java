@@ -11,6 +11,8 @@ public record PersonalAccessToken(
     @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty("accessToken") String accessToken,
     @JsonProperty("dateCreated") String dateCreated,
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty("dateExpires") String dateExpires,
     @JsonProperty("credId") String credId,
     @JsonProperty("isActive") Boolean isActive,
     @JsonProperty("kind") String kind,

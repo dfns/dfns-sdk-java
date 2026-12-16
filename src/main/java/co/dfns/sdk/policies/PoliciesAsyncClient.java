@@ -29,6 +29,12 @@ public class PoliciesAsyncClient {
         return httpClient.deleteAsync("/v2/policies/" + policyId, java.util.Map.of(), null, Policy.class, true);
     }
 
+    /** @deprecated Use {@link #deletePolicy} instead. */
+    @Deprecated
+    public CompletableFuture<Policy> archivePolicy(String policyId) {
+        return deletePolicy(policyId);
+    }
+
     /** Create Approval Decision */
     public CompletableFuture<PolicyApproval> createApprovalDecision(String approvalId, CreateApprovalDecisionRequest body) {
         return httpClient.postAsync("/v2/policy-approvals/" + approvalId + "/decisions", java.util.Map.of(), body, PolicyApproval.class, true);

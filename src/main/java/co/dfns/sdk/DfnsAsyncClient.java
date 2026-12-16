@@ -17,6 +17,7 @@ import co.dfns.sdk.staking.StakingAsyncClient;
 import co.dfns.sdk.swaps.SwapsAsyncClient;
 import co.dfns.sdk.tenant.TenantAsyncClient;
 import co.dfns.sdk.vaults.VaultsAsyncClient;
+import co.dfns.sdk.verifiedassets.VerifiedAssetsAsyncClient;
 import co.dfns.sdk.wallets.WalletsAsyncClient;
 import co.dfns.sdk.webhooks.WebhooksAsyncClient;
 
@@ -39,6 +40,7 @@ public class DfnsAsyncClient implements AutoCloseable {
     public final SwapsAsyncClient swaps;
     public final TenantAsyncClient tenant;
     public final VaultsAsyncClient vaults;
+    public final VerifiedAssetsAsyncClient verifiedAssets;
     public final WalletsAsyncClient wallets;
     public final WebhooksAsyncClient webhooks;
 
@@ -60,6 +62,7 @@ public class DfnsAsyncClient implements AutoCloseable {
         this.swaps = new SwapsAsyncClient(httpClient);
         this.tenant = new TenantAsyncClient(httpClient);
         this.vaults = new VaultsAsyncClient(httpClient);
+        this.verifiedAssets = new VerifiedAssetsAsyncClient(httpClient);
         this.wallets = new WalletsAsyncClient(httpClient);
         this.webhooks = new WebhooksAsyncClient(httpClient);
     }

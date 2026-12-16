@@ -21,6 +21,12 @@ public class DelegatedNetworksAsyncClient {
         return httpClient.getAsync("/networks/fees", query.toMap(), Object.class);
     }
 
+    /** @deprecated Use {@link #estimateFees} instead. */
+    @Deprecated
+    public CompletableFuture<Object> getFees(EstimateFeesQuery query) {
+        return estimateFees(query);
+    }
+
     /** Call Function */
     @SuppressWarnings("unchecked")
     public CompletableFuture<Map<String, Object>> callFunction(String network, CallFunctionRequest body) {

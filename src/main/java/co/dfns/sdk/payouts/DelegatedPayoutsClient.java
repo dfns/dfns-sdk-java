@@ -34,6 +34,12 @@ public class DelegatedPayoutsClient {
         return httpClient.post("/payouts/quote", java.util.Map.of(), body, RequestPayoutQuoteResponse.class, false);
     }
 
+    /** @deprecated Use {@link #requestPayoutQuote} instead. */
+    @Deprecated
+    public RequestPayoutQuoteResponse createPayoutQuote(Object body) {
+        return requestPayoutQuote(body);
+    }
+
     /** Get Payout Status */
     public Object getPayout(String payoutId) {
         return httpClient.get("/payouts/" + payoutId, java.util.Map.of(), Object.class);

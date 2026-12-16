@@ -35,6 +35,12 @@ public class DelegatedPayoutsAsyncClient {
         return httpClient.postAsync("/payouts/quote", java.util.Map.of(), body, RequestPayoutQuoteResponse.class, false);
     }
 
+    /** @deprecated Use {@link #requestPayoutQuote} instead. */
+    @Deprecated
+    public CompletableFuture<RequestPayoutQuoteResponse> createPayoutQuote(Object body) {
+        return requestPayoutQuote(body);
+    }
+
     /** Get Payout Status */
     public CompletableFuture<Object> getPayout(String payoutId) {
         return httpClient.getAsync("/payouts/" + payoutId, java.util.Map.of(), Object.class);
