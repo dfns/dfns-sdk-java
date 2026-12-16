@@ -63,6 +63,12 @@ public class WalletsClient {
         return httpClient.post("/wallets/" + walletId + "/transactions", java.util.Map.of(), body, TransactionRequest.class, true);
     }
 
+    /** @deprecated Use {@link #signAndBroadcastTransaction} instead. */
+    @Deprecated
+    public TransactionRequest broadcastTransaction(String walletId, Object body) {
+        return signAndBroadcastTransaction(walletId, body);
+    }
+
     /** Cancel Transaction */
     public TransactionRequest cancelTransaction(String walletId, String transactionId) {
         return httpClient.post("/wallets/" + walletId + "/transactions/" + transactionId + "/cancel", java.util.Map.of(), null, TransactionRequest.class, true);

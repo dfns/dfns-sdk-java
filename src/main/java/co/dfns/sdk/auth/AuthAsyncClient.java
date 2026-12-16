@@ -60,6 +60,12 @@ public class AuthAsyncClient {
         return httpClient.deleteAsync("/auth/credentials/" + credentialUuid, java.util.Map.of(), null, (Class<Map<String, Object>>) (Class<?>) Map.class, true);
     }
 
+    /** @deprecated Use {@link #deleteCredential} instead. */
+    @Deprecated
+    public CompletableFuture<Map<String, Object>> archiveCredential(String credentialUuid) {
+        return deleteCredential(credentialUuid);
+    }
+
     /** Deactivate Credential */
     public CompletableFuture<DeactivateCredentialResponse> deactivateCredential(DeactivateCredentialRequest body) {
         return httpClient.putAsync("/auth/credentials/deactivate", java.util.Map.of(), body, DeactivateCredentialResponse.class, true);
@@ -205,6 +211,12 @@ public class AuthAsyncClient {
         return httpClient.deleteAsync("/auth/pats/" + tokenId, java.util.Map.of(), null, PersonalAccessToken.class, true);
     }
 
+    /** @deprecated Use {@link #deletePersonalAccessToken} instead. */
+    @Deprecated
+    public CompletableFuture<PersonalAccessToken> archivePersonalAccessToken(String tokenId) {
+        return deletePersonalAccessToken(tokenId);
+    }
+
     /** Activate Personal Access Token */
     public CompletableFuture<PersonalAccessToken> activatePersonalAccessToken(String tokenId) {
         return httpClient.putAsync("/auth/pats/" + tokenId + "/activate", java.util.Map.of(), null, PersonalAccessToken.class, true);
@@ -314,6 +326,12 @@ public class AuthAsyncClient {
         return httpClient.deleteAsync("/auth/service-accounts/" + serviceAccountId, query.toMap(), null, DeleteServiceAccountResponse.class, true);
     }
 
+    /** @deprecated Use {@link #deleteServiceAccount} instead. */
+    @Deprecated
+    public CompletableFuture<DeleteServiceAccountResponse> archiveServiceAccount(String serviceAccountId, DeleteServiceAccountQuery query) {
+        return deleteServiceAccount(serviceAccountId, query);
+    }
+
     /** Activate Service Account */
     public CompletableFuture<ActivateServiceAccountResponse> activateServiceAccount(String serviceAccountId) {
         return httpClient.putAsync("/auth/service-accounts/" + serviceAccountId + "/activate", java.util.Map.of(), null, ActivateServiceAccountResponse.class, true);
@@ -358,6 +376,12 @@ public class AuthAsyncClient {
     /** Delete User */
     public CompletableFuture<User> deleteUser(String userId) {
         return httpClient.deleteAsync("/auth/users/" + userId, java.util.Map.of(), null, User.class, true);
+    }
+
+    /** @deprecated Use {@link #deleteUser} instead. */
+    @Deprecated
+    public CompletableFuture<User> archiveUser(String userId) {
+        return deleteUser(userId);
     }
 
     /** List Users */

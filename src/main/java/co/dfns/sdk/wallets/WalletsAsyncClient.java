@@ -64,6 +64,12 @@ public class WalletsAsyncClient {
         return httpClient.postAsync("/wallets/" + walletId + "/transactions", java.util.Map.of(), body, TransactionRequest.class, true);
     }
 
+    /** @deprecated Use {@link #signAndBroadcastTransaction} instead. */
+    @Deprecated
+    public CompletableFuture<TransactionRequest> broadcastTransaction(String walletId, Object body) {
+        return signAndBroadcastTransaction(walletId, body);
+    }
+
     /** Cancel Transaction */
     public CompletableFuture<TransactionRequest> cancelTransaction(String walletId, String transactionId) {
         return httpClient.postAsync("/wallets/" + walletId + "/transactions/" + transactionId + "/cancel", java.util.Map.of(), null, TransactionRequest.class, true);

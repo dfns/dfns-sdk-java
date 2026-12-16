@@ -49,6 +49,12 @@ public class PermissionsAsyncClient {
         return httpClient.postAsync("/permissions/" + permissionId + "/assignments", java.util.Map.of(), body, AssignPermissionResponse.class, true);
     }
 
+    /** @deprecated Use {@link #assignPermission} instead. */
+    @Deprecated
+    public CompletableFuture<AssignPermissionResponse> createAssignment(String permissionId, AssignPermissionRequest body) {
+        return assignPermission(permissionId, body);
+    }
+
     /** List Permissions */
     public CompletableFuture<ListPermissionsResponse> listPermissions(ListPermissionsQuery query) {
         return httpClient.getAsync("/permissions", query.toMap(), ListPermissionsResponse.class);
@@ -62,5 +68,11 @@ public class PermissionsAsyncClient {
     /** Revoke Permission */
     public CompletableFuture<Void> revokePermission(String permissionId, String assignmentId, RevokePermissionRequest body) {
         return httpClient.deleteAsync("/permissions/" + permissionId + "/assignments/" + assignmentId, java.util.Map.of(), body, Void.class, true);
+    }
+
+    /** @deprecated Use {@link #revokePermission} instead. */
+    @Deprecated
+    public CompletableFuture<Void> deleteAssignment(String permissionId, String assignmentId, RevokePermissionRequest body) {
+        return revokePermission(permissionId, assignmentId, body);
     }
 }

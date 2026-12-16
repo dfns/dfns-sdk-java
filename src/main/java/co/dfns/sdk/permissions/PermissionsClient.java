@@ -48,6 +48,12 @@ public class PermissionsClient {
         return httpClient.post("/permissions/" + permissionId + "/assignments", java.util.Map.of(), body, AssignPermissionResponse.class, true);
     }
 
+    /** @deprecated Use {@link #assignPermission} instead. */
+    @Deprecated
+    public AssignPermissionResponse createAssignment(String permissionId, AssignPermissionRequest body) {
+        return assignPermission(permissionId, body);
+    }
+
     /** List Permissions */
     public ListPermissionsResponse listPermissions(ListPermissionsQuery query) {
         return httpClient.get("/permissions", query.toMap(), ListPermissionsResponse.class);
@@ -61,5 +67,11 @@ public class PermissionsClient {
     /** Revoke Permission */
     public Void revokePermission(String permissionId, String assignmentId, RevokePermissionRequest body) {
         return httpClient.delete("/permissions/" + permissionId + "/assignments/" + assignmentId, java.util.Map.of(), body, Void.class, true);
+    }
+
+    /** @deprecated Use {@link #revokePermission} instead. */
+    @Deprecated
+    public Void deleteAssignment(String permissionId, String assignmentId, RevokePermissionRequest body) {
+        return revokePermission(permissionId, assignmentId, body);
     }
 }

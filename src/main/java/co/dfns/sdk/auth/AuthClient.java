@@ -59,6 +59,12 @@ public class AuthClient {
         return httpClient.delete("/auth/credentials/" + credentialUuid, java.util.Map.of(), null, (Class<Map<String, Object>>) (Class<?>) Map.class, true);
     }
 
+    /** @deprecated Use {@link #deleteCredential} instead. */
+    @Deprecated
+    public Map<String, Object> archiveCredential(String credentialUuid) {
+        return deleteCredential(credentialUuid);
+    }
+
     /** Deactivate Credential */
     public DeactivateCredentialResponse deactivateCredential(DeactivateCredentialRequest body) {
         return httpClient.put("/auth/credentials/deactivate", java.util.Map.of(), body, DeactivateCredentialResponse.class, true);
@@ -204,6 +210,12 @@ public class AuthClient {
         return httpClient.delete("/auth/pats/" + tokenId, java.util.Map.of(), null, PersonalAccessToken.class, true);
     }
 
+    /** @deprecated Use {@link #deletePersonalAccessToken} instead. */
+    @Deprecated
+    public PersonalAccessToken archivePersonalAccessToken(String tokenId) {
+        return deletePersonalAccessToken(tokenId);
+    }
+
     /** Activate Personal Access Token */
     public PersonalAccessToken activatePersonalAccessToken(String tokenId) {
         return httpClient.put("/auth/pats/" + tokenId + "/activate", java.util.Map.of(), null, PersonalAccessToken.class, true);
@@ -313,6 +325,12 @@ public class AuthClient {
         return httpClient.delete("/auth/service-accounts/" + serviceAccountId, query.toMap(), null, DeleteServiceAccountResponse.class, true);
     }
 
+    /** @deprecated Use {@link #deleteServiceAccount} instead. */
+    @Deprecated
+    public DeleteServiceAccountResponse archiveServiceAccount(String serviceAccountId, DeleteServiceAccountQuery query) {
+        return deleteServiceAccount(serviceAccountId, query);
+    }
+
     /** Activate Service Account */
     public ActivateServiceAccountResponse activateServiceAccount(String serviceAccountId) {
         return httpClient.put("/auth/service-accounts/" + serviceAccountId + "/activate", java.util.Map.of(), null, ActivateServiceAccountResponse.class, true);
@@ -357,6 +375,12 @@ public class AuthClient {
     /** Delete User */
     public User deleteUser(String userId) {
         return httpClient.delete("/auth/users/" + userId, java.util.Map.of(), null, User.class, true);
+    }
+
+    /** @deprecated Use {@link #deleteUser} instead. */
+    @Deprecated
+    public User archiveUser(String userId) {
+        return deleteUser(userId);
     }
 
     /** List Users */

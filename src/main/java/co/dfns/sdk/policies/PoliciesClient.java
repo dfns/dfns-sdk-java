@@ -28,6 +28,12 @@ public class PoliciesClient {
         return httpClient.delete("/v2/policies/" + policyId, java.util.Map.of(), null, Policy.class, true);
     }
 
+    /** @deprecated Use {@link #deletePolicy} instead. */
+    @Deprecated
+    public Policy archivePolicy(String policyId) {
+        return deletePolicy(policyId);
+    }
+
     /** Create Approval Decision */
     public PolicyApproval createApprovalDecision(String approvalId, CreateApprovalDecisionRequest body) {
         return httpClient.post("/v2/policy-approvals/" + approvalId + "/decisions", java.util.Map.of(), body, PolicyApproval.class, true);

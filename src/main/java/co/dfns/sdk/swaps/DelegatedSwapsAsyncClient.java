@@ -36,6 +36,12 @@ public class DelegatedSwapsAsyncClient {
         return httpClient.postAsync("/swaps/quotes", java.util.Map.of(), body, SwapQuote.class, false);
     }
 
+    /** @deprecated Use {@link #requestSwapQuote} instead. */
+    @Deprecated
+    public CompletableFuture<SwapQuote> createSwapQuote(Object body) {
+        return requestSwapQuote(body);
+    }
+
     /** Get Swap */
     public CompletableFuture<Swap> getSwap(String swapId) {
         return httpClient.getAsync("/swaps/" + swapId, java.util.Map.of(), Swap.class);

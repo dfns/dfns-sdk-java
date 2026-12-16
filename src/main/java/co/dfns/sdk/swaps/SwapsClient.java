@@ -27,6 +27,12 @@ public class SwapsClient {
         return httpClient.post("/swaps/quotes", java.util.Map.of(), body, SwapQuote.class, false);
     }
 
+    /** @deprecated Use {@link #requestSwapQuote} instead. */
+    @Deprecated
+    public SwapQuote createSwapQuote(Object body) {
+        return requestSwapQuote(body);
+    }
+
     /** Get Swap */
     public Swap getSwap(String swapId) {
         return httpClient.get("/swaps/" + swapId, java.util.Map.of(), Swap.class);
